@@ -1,3 +1,5 @@
+import { OrbitaBrandMark } from './OrbitaBrandMark';
+
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
 }
@@ -7,10 +9,8 @@ export function Footer({ onNavigate }: FooterProps) {
     <footer className="bg-[#111113] text-[#F4F4F5]">
       <div className="max-w-[1200px] mx-auto px-6 py-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div>
-          <span className="font-display text-lg font-bold tracking-tight text-white">
-            ORBITA STUDIO
-          </span>
-          <p className="text-sm text-[#A1A1AA] mt-1.5">
+          <OrbitaBrandMark />
+          <p className="text-sm text-[#A1A1AA] mt-2.5">
             Diseño gráfico a otro nivel · Fotografía, Video, Diseño Gráfico y Marketing.
           </p>
         </div>

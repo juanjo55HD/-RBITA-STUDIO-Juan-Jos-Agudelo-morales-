@@ -18,7 +18,7 @@ export function ServicesSection({
     DISCIPLINES.find((d) => d.id === activeDiscipline) ?? DISCIPLINES[0];
 
   return (
-    <section id="servicios" className="border-b border-[#E5E3DC] bg-[#F5F4F0]">
+    <section id="servicios" className="scroll-mt-16 border-b border-[#E5E3DC] bg-[#F5F4F0]">
       <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
@@ -33,11 +33,11 @@ export function ServicesSection({
             </h2>
           </div>
 
-          {/* Segmented Tab Control */}
+          {/* Segmented Tab Control in Deep Space Blue */}
           <div
             role="tablist"
             aria-label="Seleccionar servicio"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#E7E5DE] rounded-lg self-start md:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-[#0B1120] border border-[#1E2E52] rounded-xl self-start md:self-auto"
           >
             {DISCIPLINES.map((discipline) => {
               const isSelected = discipline.id === current.id;
@@ -48,10 +48,10 @@ export function ServicesSection({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => onSelectDiscipline(discipline.id)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isSelected
-                      ? 'bg-white text-[#111113] shadow-sm'
-                      : 'text-[#52525B] hover:text-[#111113]'
+                      ? 'bg-[#172554] text-[#7DD3FC] border border-[#38BDF8]/50'
+                      : 'text-[#94A3B8] hover:text-[#E2E8F0] border border-transparent'
                   }`}
                 >
                   {discipline.name}
@@ -61,10 +61,10 @@ export function ServicesSection({
           </div>
         </div>
 
-        {/* Service Detail Panel (Wireframe Page 2) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch bg-white border border-[#E5E3DC] rounded-2xl p-6 sm:p-8 lg:p-10">
+        {/* Service Detail Panel in Deep Space Blue */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch bg-[#0B1120] border border-[#1E2E52] rounded-2xl p-6 sm:p-8 lg:p-10 text-[#E2E8F0]">
           <div className="lg:col-span-6">
-            <div className="aspect-[4/3] lg:h-full min-h-[280px] rounded-xl overflow-hidden border border-[#E5E3DC]">
+            <div className="aspect-[4/3] lg:h-full min-h-[280px] rounded-xl overflow-hidden border border-[#1E2E52]">
               <StudioImage
                 src={current.image}
                 alt={current.imageAlt}
@@ -76,29 +76,29 @@ export function ServicesSection({
 
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-3 text-xs text-[#52525B] mb-3">
-                <span className="font-mono tabular-nums">{current.number}</span>
+              <div className="flex items-center gap-3 text-xs text-[#94A3B8] mb-3">
+                <span className="font-mono tabular-nums text-[#7DD3FC]">{current.number}</span>
                 <span aria-hidden="true">·</span>
                 <span>Entrega estimada: {current.turnaround}</span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111113] mb-3">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#7DD3FC] mb-3">
                 {current.name}
               </h3>
 
-              <p className="text-base text-[#52525B] leading-relaxed mb-6">
+              <p className="text-base text-[#CBD5E1] leading-relaxed mb-6">
                 {current.description}
               </p>
 
               {/* Deliverables List */}
               <div className="mb-6">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-3">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#93C5FD] mb-3">
                   Qué incluye este servicio
                 </h4>
                 <ul className="space-y-2.5">
                   {current.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#111113]">
-                      <Check className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" />
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#E2E8F0]">
+                      <Check className="w-4 h-4 text-[#7DD3FC] mt-0.5 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -106,11 +106,11 @@ export function ServicesSection({
               </div>
 
               {/* Claim-adjacent Proof */}
-              <div className="pt-4 pb-6 border-t border-[#E5E3DC]">
-                <p className="font-display text-lg font-semibold text-[#111113] tabular-nums">
+              <div className="pt-4 pb-6 border-t border-[#1E2E52]">
+                <p className="font-display text-lg font-semibold text-[#7DD3FC] tabular-nums">
                   {current.proofMetric}
                 </p>
-                <p className="text-xs text-[#52525B] mt-0.5">{current.proofContext}</p>
+                <p className="text-xs text-[#94A3B8] mt-0.5">{current.proofContext}</p>
               </div>
             </div>
 
@@ -118,12 +118,12 @@ export function ServicesSection({
               <button
                 type="button"
                 onClick={() => onStartIdeaWithDiscipline(current.id)}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#1E40AF] hover:bg-[#1E3A8A] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E40AF]"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#0B1120] bg-[#7DD3FC] hover:bg-[#BAE6FD] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-[#0B1120]"
               >
                 <span>¿Tienes una idea?</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <span className="text-xs text-[#52525B]">
+              <span className="text-xs text-[#94A3B8]">
                 Explora 5 conceptos base de {current.name.toLowerCase()}
               </span>
             </div>

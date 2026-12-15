@@ -7,7 +7,7 @@ interface HowItWorksSectionProps {
 
 export function HowItWorksSection({ onJumpToStage }: HowItWorksSectionProps) {
   return (
-    <section id="como-funciona" className="border-b border-[#E5E3DC] bg-[#FAFAF8]">
+    <section id="como-funciona" className="scroll-mt-16 border-b border-[#E5E3DC] bg-[#FAFAF8]">
       <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
         <div className="max-w-2xl mb-12">
           <p className="text-xs font-medium tracking-wide text-[#52525B] mb-2">

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { OrbitaBrandMark } from './OrbitaBrandMark';
 
 interface NavbarProps {
   onNavigate: (sectionId: string) => void;
@@ -10,12 +11,14 @@ export function Navbar({ onNavigate }: NavbarProps) {
 
   const handleLinkClick = (sectionId: string) => {
     setMobileOpen(false);
-    onNavigate(sectionId);
+    window.requestAnimationFrame(() => {
+      onNavigate(sectionId);
+    });
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAFAF8]/95 backdrop-blur-sm border-b border-[#E5E3DC]">
-      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-50 bg-[#FAFAF8]/95 backdrop-blur-sm border-b border-[#E5E3DC]">
+      <div className="relative max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-element Brand Wordmark */}
         <a
           href="#inicio"
@@ -23,9 +26,9 @@ export function Navbar({ onNavigate }: NavbarProps) {
             e.preventDefault();
             handleLinkClick('inicio');
           }}
-          className="font-display text-lg font-bold tracking-tight text-[#111113] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF] rounded-sm"
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF] rounded-lg"
         >
-          ORBITA STUDIO
+          <OrbitaBrandMark />
         </a>
 
         {/* Zone 2: 4 concise single-line nav links */}
@@ -97,11 +100,11 @@ export function Navbar({ onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (out-of-flow so closing does not shift scroll position) */}
       {mobileOpen && (
         <nav
           aria-label="Menú móvil"
-          className="md:hidden border-t border-[#E5E3DC] bg-[#FAFAF8] px-6 py-4 flex flex-col gap-2"
+          className="md:hidden absolute top-full left-0 right-0 z-50 border-b border-[#E5E3DC] bg-[#FAFAF8] shadow-lg px-6 py-4 flex flex-col gap-1.5"
         >
           {[
             { id: 'servicios', label: 'Servicios' },
@@ -114,7 +117,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
               key={item.id}
               type="button"
               onClick={() => handleLinkClick(item.id)}
-              className="w-full text-left py-2.5 px-3 text-sm font-medium text-[#111113] hover:bg-[#F2F1ED] rounded-lg transition-colors cursor-pointer"
+              className="w-full text-left py-3 px-3.5 text-sm font-medium text-[#111113] hover:bg-[#F2F1ED] active:bg-[#E5E3DC] rounded-lg transition-colors cursor-pointer"
             >
               {item.label}
             </button>

@@ -79,9 +79,8 @@ export default function App() {
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleSelectServiceFromHero = (disciplineId: DisciplineId) => {
@@ -146,6 +145,7 @@ export default function App() {
         <HeroSection
           onStartProject={() => scrollToSection('explora')}
           onSelectService={handleSelectServiceFromHero}
+          onChooseService={handleStartIdeaWithDiscipline}
         />
 
         <ServicesSection

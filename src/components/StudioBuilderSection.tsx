@@ -97,7 +97,7 @@ export function StudioBuilderSection({
   return (
     <>
       {/* Stage 1 & 2: Empecemos + Tu idea, tu diseño (Wireframe Pages 4 & 5) */}
-      <section id="explora" className="border-b border-[#E5E3DC] bg-[#F5F4F0]">
+      <section id="explora" className="scroll-mt-16 border-b border-[#E5E3DC] bg-[#F5F4F0]">
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
           {/* Page 4: Empecemos */}
           <div className="mb-12">
@@ -123,33 +123,27 @@ export function StudioBuilderSection({
                     key={disc.id}
                     type="button"
                     onClick={() => handleSelectDiscipline(disc.id)}
-                    className={`text-left p-5 rounded-xl border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF] ${
+                    className={`text-left p-5 rounded-xl border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
                       isSelected
-                        ? 'bg-[#111113] text-white border-[#111113]'
-                        : 'bg-white text-[#111113] border-[#E5E3DC] hover:border-[#A1A1AA]'
+                        ? 'bg-[#101C36] text-[#F8FAFC] border-[#38BDF8] ring-2 ring-[#38BDF8]/30'
+                        : 'bg-[#0B1120] text-[#E2E8F0] border-[#1E2E52] hover:bg-[#0F172A] hover:border-[#38BDF8]/50'
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs mb-3">
-                      <span
-                        className={`font-mono tabular-nums ${
-                          isSelected ? 'text-[#A1A1AA]' : 'text-[#52525B]'
-                        }`}
-                      >
+                      <span className="font-mono tabular-nums text-[#93C5FD]">
                         {disc.number}
                       </span>
                       {isSelected && (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-white">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#7DD3FC]">
                           <Check className="w-3.5 h-3.5" />
                           Activa
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display text-xl font-bold mb-1">{disc.name}</h3>
-                    <p
-                      className={`text-xs leading-relaxed ${
-                        isSelected ? 'text-[#D4D4D8]' : 'text-[#52525B]'
-                      }`}
-                    >
+                    <h3 className="font-display text-xl font-bold text-[#7DD3FC] mb-1">
+                      {disc.name}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-[#CBD5E1]">
                       {disc.shortTagline}
                     </p>
                   </button>
@@ -241,7 +235,7 @@ export function StudioBuilderSection({
       </section>
 
       {/* Stage 3: Personalicemos (Wireframe Page 6 — clean, non-duplicated controls + live canvas) */}
-      <section id="personalicemos" className="border-b border-[#E5E3DC] bg-[#FAFAF8]">
+      <section id="personalicemos" className="scroll-mt-16 border-b border-[#E5E3DC] bg-[#FAFAF8]">
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -515,7 +509,7 @@ export function StudioBuilderSection({
           role="dialog"
           aria-modal="true"
           aria-label={`Vista ampliada de ${lightboxIdea.title}`}
-          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[60] bg-black/75 flex items-center justify-center p-4 sm:p-6"
           onClick={() => setLightboxIdea(null)}
         >
           <div

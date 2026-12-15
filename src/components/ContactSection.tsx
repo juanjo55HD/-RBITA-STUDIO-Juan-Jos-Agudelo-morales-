@@ -98,7 +98,7 @@ export function ContactSection({
   };
 
   return (
-    <section id="contactanos" className="bg-[#F5F4F0] border-b border-[#E5E3DC]">
+    <section id="contactanos" className="scroll-mt-16 bg-[#F5F4F0] border-b border-[#E5E3DC]">
       <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-medium tracking-wide text-[#52525B] mb-2">
