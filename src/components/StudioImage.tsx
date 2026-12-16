@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
 
 interface StudioImageProps {
@@ -18,6 +18,10 @@ export function StudioImage({
 }: StudioImageProps) {
   const [hasError, setHasError] = useState(false);
 
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
+
   if (hasError || !src) {
     return (
       <div
@@ -34,7 +38,7 @@ export function StudioImage({
   }
 
   return (
-    <div className={`${containerClassName} overflow-hidden bg-[#ECEAE4]`}>
+    <div className={`${containerClassName} relative overflow-hidden bg-[#ECEAE4]`}>
       <img
         src={src}
         alt={alt}

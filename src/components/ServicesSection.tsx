@@ -62,9 +62,9 @@ export function ServicesSection({
         </div>
 
         {/* Service Detail Panel in Deep Space Blue */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch bg-[#0B1120] border border-[#1E2E52] rounded-2xl p-6 sm:p-8 lg:p-10 text-[#E2E8F0]">
-          <div className="lg:col-span-6">
-            <div className="aspect-[4/3] lg:h-full min-h-[280px] rounded-xl overflow-hidden border border-[#1E2E52]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch bg-[#0B1120] border border-[#1E2E52] rounded-2xl p-6 sm:p-8 lg:p-10 text-[#E2E8F0]">
+          <div className="lg:col-span-6 min-w-0">
+            <div className="w-full aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] lg:min-h-[400px] rounded-xl overflow-hidden border border-[#1E2E52]">
               <StudioImage
                 src={current.image}
                 alt={current.imageAlt}
@@ -74,7 +74,7 @@ export function ServicesSection({
             </div>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col justify-between">
+          <div className="lg:col-span-6 min-w-0 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 text-xs text-[#94A3B8] mb-3">
                 <span className="font-mono tabular-nums text-[#7DD3FC]">{current.number}</span>

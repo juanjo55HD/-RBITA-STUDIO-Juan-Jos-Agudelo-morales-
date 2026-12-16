@@ -14,8 +14,8 @@ import type {
   SavedDesign,
   StudioCustomization,
 } from '../types/studio';
+import { ConceptArtwork } from './ConceptArtwork';
 import { LiveDesignCanvas } from './LiveDesignCanvas';
-import { StudioImage } from './StudioImage';
 
 interface StudioBuilderSectionProps {
   customization: StudioCustomization;
@@ -182,12 +182,7 @@ export function StudioBuilderSection({
                   >
                     <div>
                       <div className="relative aspect-[4/3] w-full overflow-hidden group">
-                        <StudioImage
-                          src={idea.image}
-                          alt={idea.title}
-                          title={idea.title}
-                          className="w-full h-full object-cover"
-                        />
+                        <ConceptArtwork idea={idea} />
                         <button
                           type="button"
                           onClick={() => setLightboxIdea(idea)}
@@ -533,11 +528,7 @@ export function StudioBuilderSection({
               </button>
             </div>
             <div className="aspect-[16/10] w-full">
-              <StudioImage
-                src={lightboxIdea.image}
-                alt={lightboxIdea.title}
-                title={lightboxIdea.title}
-              />
+              <ConceptArtwork idea={lightboxIdea} />
             </div>
             <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FAFAF8]">
               <p className="text-sm text-[#52525B]">{lightboxIdea.summary}</p>

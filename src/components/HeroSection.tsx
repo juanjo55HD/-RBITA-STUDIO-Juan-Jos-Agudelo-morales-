@@ -109,7 +109,7 @@ export function HeroSection({
       <div className="max-w-[1200px] mx-auto px-6 pt-12 pb-14 lg:pt-16 lg:pb-20">
         {/* Split-Screen Hero */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between py-2">
+          <div className="lg:col-span-5 min-w-0 flex flex-col justify-between py-2">
             <div>
               <p className="text-xs font-medium tracking-wide text-[#52525B] mb-4">
                 Estudio creativo multidisciplinario · Fotografía, Video, Diseño y Marketing
@@ -152,8 +152,8 @@ export function HeroSection({
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="h-[300px] sm:h-[380px] lg:h-full min-h-[380px] rounded-xl overflow-hidden border border-[#E5E3DC]">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="w-full h-[300px] sm:h-[380px] lg:h-full min-h-[380px] rounded-xl overflow-hidden border border-[#E5E3DC]">
               <StudioImage
                 src={HERO_STUDIO_IMAGE}
                 alt="Espacio de trabajo multidisciplinario de Orbita Studio con mesa de diseño, afiches tipográficos y cámara"
